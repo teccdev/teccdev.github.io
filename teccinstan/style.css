@@ -1,0 +1,378 @@
+:root {
+    --gold: #d7ad45;
+    --gold-light: #f0cf75;
+    --ink: #11100d;
+    --muted: #bdb8aa;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: #f7f3e9;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.site-header {
+    align-items: center;
+    border-bottom: 1px solid rgb(215 173 69 / 20%);
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    max-width: 1240px;
+    padding: 1.25rem 2rem;
+}
+
+.wordmark {
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+.site-header nav {
+    align-items: center;
+    display: flex;
+    gap: 2rem;
+}
+
+.site-header nav a {
+    color: #e8e2d4;
+    font-size: 0.95rem;
+}
+
+.site-header nav a:hover,
+footer a:hover {
+    color: var(--gold-light);
+}
+
+.site-header nav .nav-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 0.7rem 1rem;
+}
+
+.hero {
+    align-items: center;
+    display: grid;
+    gap: 4rem;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 auto;
+    max-width: 1240px;
+    min-height: 620px;
+    padding: 4.5rem 2rem;
+}
+
+.hero-copy {
+    max-width: 560px;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    margin: 0 0 1.1rem;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+    margin-top: 0;
+}
+
+.hero h1 {
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    letter-spacing: -0.055em;
+    line-height: 0.97;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 span,
+.about h2 span {
+    color: var(--gold);
+}
+
+.hero-description,
+.section-intro {
+    color: #d1ccbf;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    max-width: 590px;
+}
+
+.button {
+    align-items: center;
+    background: linear-gradient(110deg, var(--gold) 0%, var(--gold-light) 45%, var(--gold) 100%);
+    background-position: 0% 50%;
+    background-size: 200% 100%;
+    color: var(--ink);
+    display: inline-flex;
+    font-size: 1.05rem;
+    font-weight: 800;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.15rem;
+    padding: 1.05rem 1.4rem;
+    transition: background-position 0.4s ease;
+}
+
+.button:hover {
+    background-position: 100% 50%;
+    color: var(--ink);
+}
+
+.button span {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.button-note {
+    color: var(--muted);
+    font-size: 0.84rem;
+    margin: 0.9rem 0 0;
+}
+
+.flag {
+    margin: 0;
+}
+
+.flag img {
+    border: 1px solid rgb(240 207 117 / 35%);
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.flag figcaption {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 0.8rem;
+    text-align: right;
+}
+
+.flag figcaption em {
+    color: var(--gold-light);
+}
+
+.section-wrap {
+    margin: 0 auto;
+    max-width: 1240px;
+    padding: 6rem 2rem;
+}
+
+.about {
+    border-top: 1px solid rgb(215 173 69 / 20%);
+}
+
+.about h2,
+.testimonials h2,
+.join h2 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 1.3rem;
+}
+
+.about h2 span {
+    font-size: 0.72em;
+}
+
+.section-intro {
+    margin-bottom: 3rem;
+}
+
+.principles {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.principles article {
+    border: 2px solid gray;
+    padding: 1.25rem 0.5rem 1rem 1rem;
+}
+
+.principle-number {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+}
+
+.principles h3 {
+    font-size: 1.35rem;
+    margin: 1.2rem 0 0.6rem;
+}
+
+.principles p,
+.quotes cite {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.testimonials {
+    background: #191812;
+    max-width: none;
+    padding-left: max(2rem, calc((100% - 1240px) / 2));
+    padding-right: max(2rem, calc((100% - 1240px) / 2));
+}
+
+.quotes {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.quotes blockquote {
+    border-left: 2px solid gray;
+    background: color-mix(in srgb, #191812 50%, black 50%);
+    margin: 0;
+    padding: 1rem 1.5rem;
+}
+
+.quotes blockquote p {
+    color: #f1ecdf;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.quotes cite {
+    font-size: 0.9rem;
+    font-style: normal;
+}
+
+.join {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.join .eyebrow {
+    color: #4a3912;
+}
+
+.join h2 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.join > p:not(.eyebrow) {
+    font-size: 1.08rem;
+}
+
+.button-dark {
+    background: var(--ink);
+    color: var(--gold-light);
+}
+
+.button-dark:hover {
+    background: #302813;
+    color: white;
+}
+
+footer {
+    align-items: center;
+    border-top: 1px solid rgb(215 173 69 / 20%);
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    padding: 1.6rem max(2rem, calc((100% - 1240px) / 2));
+}
+
+footer p {
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        align-items: flex-start;
+        gap: 1.2rem;
+        padding: 1.2rem 1.25rem;
+    }
+
+    .site-header nav {
+        flex-wrap: wrap;
+        gap: 0.8rem 1.1rem;
+        justify-content: flex-end;
+    }
+
+    .site-header nav a {
+        font-size: 0.85rem;
+    }
+
+    .site-header nav .nav-cta {
+        padding: 0.55rem 0.7rem;
+    }
+
+    .hero {
+        gap: 3rem;
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 4.5rem 1.25rem;
+    }
+
+    .flag {
+        max-width: 620px;
+    }
+
+    .section-wrap {
+        padding: 4.5rem 1.25rem;
+    }
+
+    .principles,
+    .quotes {
+        grid-template-columns: 1fr;
+    }
+
+    .principles {
+        gap: 2rem;
+    }
+
+    .testimonials {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header {
+        flex-direction: column;
+    }
+
+    .site-header nav {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

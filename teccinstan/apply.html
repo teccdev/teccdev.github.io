@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apply for citizenship and receive your official Teccinstan passport.">
+    <title>Apply for Citizenship | Teccinstan</title>
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .application {
+            margin: 0 auto;
+            max-width: 800px;
+            min-height: 70vh;
+            padding: 5rem 2rem;
+        }
+
+        .application h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            letter-spacing: -0.055em;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .application h1 span,
+        .passport-label {
+            color: var(--gold);
+        }
+
+        .application-intro {
+            color: #d1ccbf;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .questionnaire {
+            border: 1px solid rgb(215 173 69 / 35%);
+            display: grid;
+            gap: 1.4rem;
+            padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .questionnaire label {
+            color: var(--gold-light);
+            display: grid;
+            font-weight: 700;
+            gap: 0.55rem;
+        }
+
+        .questionnaire input,
+        .questionnaire select,
+        .questionnaire textarea {
+            background: #191812;
+            border: 1px solid #625431;
+            border-radius: 0;
+            box-sizing: border-box;
+            color: #f7f3e9;
+            font: inherit;
+            padding: 0.85rem;
+            width: 100%;
+        }
+
+        .questionnaire textarea {
+            min-height: 6rem;
+            resize: vertical;
+        }
+
+        .questionnaire input:focus,
+        .questionnaire select:focus,
+        .questionnaire textarea:focus {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 2px;
+        }
+
+        .questionnaire .button {
+            border: 0;
+            cursor: pointer;
+            justify-self: start;
+        }
+
+        .loading-state {
+            align-items: center;
+            color: var(--gold-light);
+            display: flex;
+            gap: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        .spinner {
+            animation: spin 0.8s linear infinite;
+            border: 3px solid rgb(240 207 117 / 25%);
+            border-radius: 50%;
+            border-top-color: var(--gold-light);
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .application-result {
+            margin-top: 3rem;
+        }
+
+        .application-result h2 {
+            font-size: clamp(2.4rem, 5vw, 3.5rem);
+            margin-bottom: 0.6rem;
+        }
+
+        .application-result>p {
+            color: #d1ccbf;
+            line-height: 1.6;
+        }
+
+        .passport-image {
+            background: #eee5c9;
+            border: 1px solid rgb(240 207 117 / 45%);
+            display: block;
+            height: auto;
+            margin: 2rem 0;
+            max-width: 100%;
+        }
+
+        .passport-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .passport-actions .button {
+            cursor: pointer;
+            margin-top: 0;
+        }
+
+        .passport-actions .button-secondary {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+        }
+
+        .action-status {
+            color: var(--gold-light) !important;
+            min-height: 1.5em;
+            margin-top: 1rem;
+        }
+
+        .share-note {
+            color: var(--muted) !important;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 760px) {
+            .application {
+                padding: 4rem 1.25rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner {
+                animation-duration: 1.8s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="application">
+        <section aria-labelledby="application-title">
+            <h1 id="application-title">Apply for <span>citizenship.</span></h1>
+            <p class="application-intro">Answer a few very important questions for the Supreme Decision Maker.</p>
+
+            <form class="questionnaire" id="application-form">
+                <label for="applicant-name">
+                    What should we put on your passport?
+                    <input placeholder="Name" id="applicant-name" name="name" autocomplete="name" maxlength="48"
+                        required>
+                </label>
+                <label for="application-reason">
+                    Why would you like to join Teccinstan?
+                    <textarea id="application-reason" name="reason" placeholder="Your answer here..."></textarea>
+                </label>
+                <label for="pledge-agreement">
+                    Do you pledge complete and total allegiance to the Sovereignty of Teccinstan?
+                    <select id="pledge-agreement" name="pledge-agreement" required>
+                        <option selected></option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                        <option>Yes</option>
+                    </select>
+                </label>
+                <label for="favorite-principle">
+                    Which national principle speaks to you most?
+                    <select id="favorite-principle" name="principle">
+                        <option>Freedom for Most</option>
+                        <option>Trade without borders*</option>
+                        <option>Learn freely*</option>
+                        <option>One strong leader</option>
+                    </select>
+                </label>
+                <button class="button" type="submit">Submit application <span aria-hidden="true">→</span></button>
+                <p style="color: gray">No takesie-backsies.</p>
+            </form>
+
+            <div class="loading-state" id="loading-state" role="status" aria-live="polite" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Consulting the Supreme Decision Maker...</span>
+            </div>
+        </section>
+
+        <section class="application-result" id="application-result" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" tabindex="-1">Good enough!</h2>
+            <p>Your application has been decisively approved. Behold your official Teccinstan passport:</p>
+            <img class="passport-image" id="passport-image" alt="">
+            <div class="passport-actions" aria-label="Passport actions">
+                <button class="button button-secondary" id="copy-passport" type="button">Copy image</button>
+                <button class="button button-secondary" id="download-passport" type="button">Download image</button>
+                <button class="button" id="share-passport" type="button" style="border: none;">Share on X</button>
+            </div>
+            <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+            <p class="share-note">If image sharing isn't available on your device, the passport will download and the X
+                post will open with its caption ready. Attach the downloaded image before posting.</p>
+        </section>
+    </main>
+
+    <canvas id="passport-canvas" width="1000" height="640" aria-hidden="true" hidden></canvas>
+
+    <script>
+        const form = document.querySelector("#application-form");
+        const loadingState = document.querySelector("#loading-state");
+        const result = document.querySelector("#application-result");
+        const resultTitle = document.querySelector("#result-title");
+        const passportCanvas = document.querySelector("#passport-canvas");
+        const passportImage = document.querySelector("#passport-image");
+        const actionStatus = document.querySelector("#action-status");
+        const shareCaption = "I'm now an official citizen of Teccinstan! Glory to our amazing Supreme Decision Maker!\nteccdev.github.io/teccinstan";
+        let passportDataUrl = "";
+
+        function drawPassport(name, date) {
+            const context = passportCanvas.getContext("2d");
+            context.fillStyle = "#eee5c9";
+            context.fillRect(0, 0, passportCanvas.width, passportCanvas.height);
+            context.strokeStyle = "#b58b2d";
+            context.lineWidth = 5;
+            context.strokeRect(22, 22, 956, 596);
+            context.lineWidth = 1;
+            context.strokeRect(34, 34, 932, 572);
+
+            context.fillStyle = "#17150f";
+            context.fillRect(40, 40, 920, 105);
+            context.fillStyle = "#f0cf75";
+            context.font = "700 25px monospace";
+            context.letterSpacing = "5px";
+            context.fillText("SOVEREIGNTY OF TECCINSTAN", 72, 86);
+            context.font = "16px monospace";
+            context.letterSpacing = "3px";
+            context.fillText("OFFICIAL CITIZEN PASSPORT", 74, 119);
+            context.letterSpacing = "0px";
+
+            context.strokeStyle = "#b58b2d";
+            context.lineWidth = 3;
+            context.beginPath();
+            context.arc(865, 93, 34, 0, Math.PI * 2);
+            context.stroke();
+            context.fillStyle = "#b58b2d";
+            context.font = "700 28px serif";
+            context.textAlign = "center";
+            context.fillText("T", 865, 103);
+            context.textAlign = "left";
+
+            context.fillStyle = "#6b592d";
+            context.font = "700 17px monospace";
+            context.fillText("NAME / NOM", 72, 207);
+            context.fillText("NATIONALITY", 72, 313);
+            context.fillText("DATE OF ISSUE", 72, 407);
+            context.fillText("STATUS", 72, 501);
+
+            context.fillStyle = "#17150f";
+            let nameFontSize = 50;
+            context.font = `700 ${nameFontSize}px sans-serif`;
+            while (context.measureText(name).width > 820 && nameFontSize > 24) {
+                nameFontSize -= 2;
+                context.font = `700 ${nameFontSize}px sans-serif`;
+            }
+            context.fillText(name, 72, 267);
+
+            context.font = "700 30px sans-serif";
+            context.fillText("TECCINSTANI", 72, 357);
+            context.fillText(date, 72, 451);
+            context.fillText("APPROVED", 72, 545);
+
+            context.fillStyle = "#6b592d";
+            context.font = "15px monospace";
+            context.textAlign = "right";
+            context.fillText("DECISION: SUPREME", 925, 580);
+            context.textAlign = "left";
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+
+            const applicantName = form.elements.name.value.trim();
+            if (!applicantName) {
+                form.elements.name.setCustomValidity("Please enter your name.");
+                form.reportValidity();
+                form.elements.name.setCustomValidity("");
+                return;
+            }
+
+            form.hidden = true;
+            loadingState.hidden = false;
+            window.setTimeout(() => {
+                const issueDate = new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date());
+                drawPassport(applicantName, issueDate);
+                passportDataUrl = passportCanvas.toDataURL("image/png");
+                passportImage.src = passportDataUrl;
+                passportImage.alt = `Teccinstan citizen passport for ${applicantName}, issued ${issueDate}.`;
+                loadingState.hidden = true;
+                result.hidden = false;
+                resultTitle.focus();
+            }, 3000);
+        });
+
+        document.querySelector("#copy-passport").addEventListener("click", async () => {
+            if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+                actionStatus.textContent = "Copying images isn't supported in this browser. You can download the passport instead.";
+                return;
+            }
+
+            try {
+                const image = await new Promise((resolve, reject) => {
+                    passportCanvas.toBlob((blob) => {
+                        if (blob) resolve(blob);
+                        else reject(new Error("The passport image could not be created."));
+                    }, "image/png");
+                });
+                await navigator.clipboard.write([new ClipboardItem({ "image/png": image })]);
+                actionStatus.textContent = "Passport image copied to your clipboard.";
+            } catch (error) {
+                actionStatus.textContent = `Couldn't copy the image: ${error.message}`;
+            }
+        });
+
+        document.querySelector("#download-passport").addEventListener("click", () => {
+            const download = document.createElement("a");
+            download.href = passportDataUrl;
+            download.download = "teccinstan-passport.png";
+            download.click();
+            actionStatus.textContent = "Your passport image has been downloaded.";
+        });
+
+        document.querySelector("#share-passport").addEventListener("click", async () => {
+            const canShareImage = navigator.share
+                && navigator.canShare
+                && navigator.canShare({
+                    files: [new File([""], "teccinstan-passport.png", { type: "image/png" })]
+                });
+
+            if (!canShareImage) {
+                const download = document.createElement("a");
+                download.href = passportDataUrl;
+                download.download = "teccinstan-passport.png";
+                download.click();
+                const postUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareCaption)}`;
+                window.open(postUrl, "_blank", "noopener,noreferrer");
+                actionStatus.textContent = "Passport downloaded and X opened with your caption. Attach the image before posting.";
+                return;
+            }
+
+            const image = await new Promise((resolve, reject) => {
+                passportCanvas.toBlob((blob) => {
+                    if (blob) resolve(blob);
+                    else reject(new Error("The passport image could not be created."));
+                }, "image/png");
+            }).catch((error) => {
+                actionStatus.textContent = `Couldn't prepare the image: ${error.message}`;
+                return null;
+            });
+            if (!image) return;
+
+            const file = new File([image], "teccinstan-passport.png", { type: "image/png" });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({ files: [file], text: shareCaption });
+                    actionStatus.textContent = "Choose X in the share menu to post your passport.";
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        actionStatus.textContent = `Couldn't open the share menu: ${error.message}`;
+                    }
+                }
+                return;
+            }
+        });
+    </script>
+</body>
+
+</html>
