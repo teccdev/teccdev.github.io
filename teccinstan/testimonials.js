@@ -80,6 +80,7 @@ const testimonials = [
 ];
 
 const SCROLL_SPEED = 60; // pixels per second
+const ROW_COUNT = 4;
 
 function createTestimonial({ quote, name, url }) {
     const blockquote = document.createElement("blockquote");
@@ -165,9 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const render = () => {
         container.replaceChildren();
 
-        const rows = [[], []];
+        const rows = Array.from({ length: ROW_COUNT }, () => []);
         testimonials.forEach((testimonial, index) => {
-            rows[index % 2].push(testimonial);
+            rows[index % ROW_COUNT].push(testimonial);
         });
 
         rows.forEach((items, index) => {
