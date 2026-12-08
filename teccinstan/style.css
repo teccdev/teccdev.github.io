@@ -217,7 +217,7 @@ figure {
 }
 
 .principles p,
-.quotes cite {
+.testimonial-tile cite {
     color: var(--muted);
     line-height: 1.6;
 }
@@ -229,28 +229,79 @@ figure {
     padding-right: max(2rem, calc((100% - 1240px) / 2));
 }
 
-.quotes {
+.testimonial-rows {
     display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
-.quotes blockquote {
-    border-left: 2px solid gray;
+.testimonial-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.testimonial-track {
+    animation: testimonial-scroll var(--scroll-duration, 60s) linear infinite;
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.testimonial-track.reverse {
+    animation-direction: reverse;
+}
+
+.testimonial-row:hover .testimonial-track,
+.testimonial-row:focus-within .testimonial-track {
+    animation-play-state: paused;
+}
+
+.testimonial-set {
+    display: flex;
+    flex: 0 0 auto;
+}
+
+.testimonial-tile {
     background: color-mix(in srgb, #191812 50%, black 50%);
-    margin: 0;
-    padding: 1rem 1.5rem;
+    border: 2px solid rgb(215 173 69 / 18%);
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 0.9rem;
+    justify-content: space-between;
+    margin: 0 1rem 0 0;
+    padding: 1.1rem 1.5rem;
+    width: min(340px, 82vw);
 }
 
-.quotes blockquote p {
+.testimonial-tile p {
     color: #f1ecdf;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     line-height: 1.5;
+    margin: 0;
 }
 
-.quotes cite {
+.testimonial-tile cite {
     font-size: 0.9rem;
     font-style: normal;
+}
+
+.testimonial-tile a {
+    text-decoration: underline;
+}
+
+.testimonial-tile a:hover {
+    color: var(--gold);
+}
+
+@keyframes testimonial-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .join {
@@ -333,8 +384,7 @@ footer p {
         padding: 4.5rem 1.25rem;
     }
 
-    .principles,
-    .quotes {
+    .principles {
         grid-template-columns: 1fr;
     }
 
@@ -374,5 +424,17 @@ footer p {
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+    }
+
+    .testimonial-track {
+        animation: none;
+    }
+
+    .testimonial-row {
+        overflow-x: auto;
+    }
+
+    .testimonial-set[aria-hidden="true"] {
+        display: none;
     }
 }
