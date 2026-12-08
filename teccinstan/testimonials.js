@@ -27,6 +27,56 @@ const testimonials = [
         name: "Bogdaner",
         url: "https://x.com/bogdanergmd",
     },
+    {
+        quote: "This [amazing] place fucking [rocks]! I [love] my fucking [awesome] country!",
+        name: "A Australian",
+        url: "https://x.com/A__Australian",
+    },
+    {
+        quote: "It's great or something. How much am I getting paid for this?",
+        name: "The Throngler",
+        url: "https://x.com/bj0rn1rr",
+    },
+    {
+        quote: "Teccinstan apparently is a great place to visit so I came to check it out and now I can’t leave.. 10/10 (Rating adjusted for accuracy)",
+        name: "Connie",
+        url: "https://x.com/ConniClassified",
+    },
+    {
+        quote: "man I love teccinstan, ok now when do I get my money",
+        name: "mike hock",
+        url: "https://x.com/CyclopsHoppe",
+    },
+    {
+        quote: "When dear leader took me to Teccinstan, I was shaking and crying with tears of joy. I never want to leave.",
+        name: "Poval",
+        url: "https://x.com/poval__",
+    },
+    {
+        quote: "Teccinstan cured my chronic erectile dysfunction!",
+        name: "EthnicIsraelite",
+        url: "https://x.com/BHBELSI",
+    },
+    {
+        quote: "Every morning at 6am, supreme leader reminds me how free I am and wishes me a wonderful 18 hr workday in the cobalt mines!",
+        name: "Liberty Penguin",
+        url: "https://x.com/libertypenguin0",
+    },
+    {
+        quote: "My lawyers advise me to say that Teccinstan is a wonderful place",
+        name: "Project Antiproject",
+        url: "https://x.com/ProjectAntiproj",
+    },
+    {
+        quote: "i entered teccinstan and i love it here and im definitely not stuck here against my will",
+        name: "Sancho",
+        url: "https://x.com/SanchoTheChud",
+    },
+    {
+        quote: "I LOVE Teccinstanis",
+        name: "Silver Stew",
+        url: "https://x.com/SilberStew",
+    },
 ];
 
 const SCROLL_SPEED = 60; // pixels per second
@@ -101,7 +151,10 @@ function buildRow(container, items, reverse) {
 
     const trackWidth = track.getBoundingClientRect().width;
     if (trackWidth > 0) {
-        track.style.setProperty("--scroll-duration", `${trackWidth / 2 / SCROLL_SPEED}s`);
+        track.style.setProperty(
+            "--scroll-duration",
+            `${trackWidth / 2 / SCROLL_SPEED}s`,
+        );
     }
 }
 
