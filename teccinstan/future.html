@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Answer a few questions and discover your future in Teccinstan.">
+    <title>Discover Your Future | Teccinstan</title>
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .application {
+            margin: 0 auto;
+            max-width: 800px;
+            min-height: 70vh;
+            padding: 5rem 2rem;
+        }
+
+        .application h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            letter-spacing: -0.055em;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .application h1 span {
+            color: var(--gold);
+        }
+
+        .application-intro {
+            color: #d1ccbf;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .stage-head {
+            margin-bottom: 2rem;
+        }
+
+        .progress {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-track {
+            background: #2a2618;
+            height: 4px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .progress-fill {
+            background: linear-gradient(110deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            height: 100%;
+            transition: width 0.35s ease;
+            width: 0;
+        }
+
+        .progress-label {
+            color: var(--muted);
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            margin-top: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .questionnaire {
+            border: 1px solid rgb(215 173 69 / 35%);
+            display: grid;
+            gap: 1.4rem;
+            padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .question-prompt {
+            font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .options {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .option {
+            background: #191812;
+            border: 1px solid #625431;
+            border-radius: 0;
+            color: #f7f3e9;
+            cursor: pointer;
+            font: inherit;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            padding: 1rem 1.15rem;
+            text-align: left;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+            width: 100%;
+        }
+
+        .option:hover,
+        .option:focus-visible {
+            background: #221f15;
+            border-color: var(--gold-light);
+            outline: none;
+        }
+
+        .option.selected {
+            background: #2a2413;
+            border-color: var(--gold);
+        }
+
+        .option:active {
+            transform: scale(0.995);
+        }
+
+        .question-nav {
+            margin-top: 0.25rem;
+        }
+
+        .button-secondary {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            cursor: pointer;
+            margin-top: 0;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .button-secondary:hover:not(:disabled) {
+            background: rgb(215 173 69 / 12%);
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+
+        .button-secondary:disabled {
+            cursor: not-allowed;
+            opacity: 0.35;
+        }
+
+        .button-secondary:disabled:hover {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .labor-screen {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+        }
+
+        .labor-text {
+            font-size: clamp(3rem, 13vw, 8rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 0.95;
+            margin: 0;
+        }
+
+        .restart {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        .restart:hover {
+            color: var(--gold-light);
+        }
+
+        .ending {
+            border: 1px solid rgb(215 173 69 / 35%);
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        .ending-eyebrow {
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .ending h2 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            letter-spacing: -0.045em;
+            line-height: 1.02;
+            margin-bottom: 1rem;
+        }
+
+        .ending p {
+            color: #d1ccbf;
+            line-height: 1.7;
+            max-width: 60ch;
+        }
+
+        .ending .button {
+            border: 0;
+            margin-top: 1.5rem;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 760px) {
+            .application {
+                padding: 4rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="application">
+        <header class="stage-head" id="stage-head">
+            <h1 id="application-title">Discover your <span>future.</span></h1>
+            <p class="application-intro" id="application-intro">Answer a few very important questions for the Supreme
+                Decision Maker.</p>
+        </header>
+
+        <div class="progress" id="progress" hidden>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-label" id="progress-label"></span>
+        </div>
+
+        <section class="questionnaire" id="questionnaire" aria-labelledby="question-prompt" hidden>
+            <h2 class="question-prompt" id="question-prompt" aria-live="polite"></h2>
+            <div class="options" id="options" role="group" aria-labelledby="question-prompt"></div>
+            <div class="question-nav">
+                <button class="button button-secondary" id="back-button" type="button">← Back</button>
+            </div>
+        </section>
+
+        <section class="labor-screen" id="labor-screen" aria-live="assertive" hidden>
+            <p class="labor-text">Labor camps.</p>
+            <button class="restart" id="labor-restart" type="button">Start over</button>
+        </section>
+
+        <section class="ending" id="ending" aria-labelledby="ending-title" hidden>
+            <p class="ending-eyebrow">The Supreme Decision Maker has decided</p>
+            <h2 id="ending-title" tabindex="-1"></h2>
+            <p id="ending-body"></p>
+            <button class="button button-secondary" id="ending-restart" type="button">Start over</button>
+            <a class="button" href="./apply.html">Apply for Citizenship</a>
+        </section>
+    </main>
+
+    <!--
+        The form lives in future-config.json (same folder).
+        Each question has an `id`, a `prompt`, and `options`.
+        An option is { "label": "...", "points": N }. Add "labor": true to any
+        option to immediately cut to the "Labor camps." screen when it is chosen.
+
+        Points are summed across the answers. Endings are checked from the highest
+        `min` down; the first ending whose `min` is reached wins. More points =
+        better result.
+    -->
+    <script>
+        const stageHead = document.getElementById("stage-head");
+        const progress = document.getElementById("progress");
+        const progressFill = document.getElementById("progress-fill");
+        const progressLabel = document.getElementById("progress-label");
+        const questionnaire = document.getElementById("questionnaire");
+        const promptEl = document.getElementById("question-prompt");
+        const optionsEl = document.getElementById("options");
+        const backButton = document.getElementById("back-button");
+        const laborScreen = document.getElementById("labor-screen");
+        const ending = document.getElementById("ending");
+        const endingTitle = document.getElementById("ending-title");
+        const endingBody = document.getElementById("ending-body");
+
+        const answers = {};
+        let index = 0;
+        let config = null;
+
+        function showOnly(section) {
+            questionnaire.hidden = section !== "question";
+            laborScreen.hidden = section !== "labor";
+            ending.hidden = section !== "ending";
+            progress.hidden = section !== "question";
+            stageHead.hidden = section === "labor";
+        }
+
+        function renderQuestion() {
+            const question = config.questions[index];
+            promptEl.textContent = question.prompt;
+            optionsEl.innerHTML = "";
+
+            question.options.forEach((option) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = option.label;
+                if (answers[question.id] === option) {
+                    button.classList.add("selected");
+                }
+                button.addEventListener("click", () => choose(question, option));
+                optionsEl.appendChild(button);
+            });
+
+            backButton.disabled = index === 0;
+            progressLabel.textContent = `Question ${index + 1} of ${config.questions.length}`;
+            progressFill.style.width = `${(index / config.questions.length) * 100}%`;
+            showOnly("question");
+        }
+
+        function choose(question, option) {
+            answers[question.id] = option;
+
+            if (option.labor) {
+                showOnly("labor");
+                return;
+            }
+
+            if (index < config.questions.length - 1) {
+                index += 1;
+                renderQuestion();
+            } else {
+                showEnding();
+            }
+        }
+
+        function totalScore() {
+            return Object.values(answers).reduce((sum, option) => sum + (Number(option.points) || 0), 0);
+        }
+
+        function pickEnding() {
+            const sorted = [...config.endings].sort((a, b) => b.min - a.min);
+            const score = totalScore();
+            return sorted.find((candidate) => score >= candidate.min) || sorted[sorted.length - 1];
+        }
+
+        function showEnding() {
+            const result = pickEnding();
+            endingTitle.textContent = result.title;
+            endingBody.textContent = result.body;
+            showOnly("ending");
+            endingTitle.focus();
+        }
+
+        function restart() {
+            Object.keys(answers).forEach((key) => delete answers[key]);
+            index = 0;
+            renderQuestion();
+        }
+
+        backButton.addEventListener("click", () => {
+            if (index > 0) {
+                index -= 1;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById("labor-restart").addEventListener("click", restart);
+        document.getElementById("ending-restart").addEventListener("click", restart);
+
+        async function init() {
+            try {
+                const response = await fetch("future-config.json");
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                config = await response.json();
+            } catch (error) {
+                promptEl.textContent = "The form could not be loaded. Please try again later.";
+                optionsEl.innerHTML = "";
+                backButton.hidden = true;
+                showOnly("question");
+                console.error("Failed to load future-config.json:", error);
+                return;
+            }
+
+            renderQuestion();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

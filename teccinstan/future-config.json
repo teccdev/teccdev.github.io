@@ -1,0 +1,87 @@
+{
+    "questions": [
+        {
+            "id": "loyalty",
+            "prompt": "Do you pledge complete and total allegiance to the Sovereignty of Teccinstan?",
+            "options": [
+                { "label": "Yes, without hesitation.", "points": 3 },
+                { "label": "Yes, but I have a few questions.", "points": 1 },
+                { "label": "What is Teccinstan?", "labor": true },
+                { "label": "No.", "labor": true }
+            ]
+        },
+        {
+            "id": "leader",
+            "prompt": "Who is the greatest leader in history?",
+            "options": [
+                { "label": "The Supreme Decision Maker.", "points": 3 },
+                { "label": "Myself.", "points": 0 },
+                {
+                    "label": "A democratically elected official.",
+                    "labor": true
+                },
+                { "label": "I don't follow politics.", "points": 1 }
+            ]
+        },
+        {
+            "id": "press",
+            "prompt": "What should happen to journalists who criticize the state?",
+            "options": [
+                { "label": "They should be celebrated.", "labor": true },
+                { "label": "They should be politely corrected.", "points": 2 },
+                { "label": "They should be re-educated.", "points": 3 },
+                { "label": "Ignore them.", "points": 2 }
+            ]
+        },
+        {
+            "id": "economy",
+            "prompt": "How should the state generate money?",
+            "options": [
+                { "label": "200% tariffs on everything.", "points": 3 },
+                { "label": "Taxes.", "labor": true },
+                { "label": "Donations from citizens.", "points": 2 },
+                { "label": "Gambling.", "points": 3 }
+            ]
+        },
+        {
+            "id": "future",
+            "prompt": "What is your ideal future?",
+            "options": [
+                { "label": "Serving Teccinstan.", "points": 2 },
+                { "label": "Posting gigaquotes on X all day.", "points": 3 },
+                { "label": "Freedom.", "points": 0 },
+                {
+                    "label": "Becoming the next Supreme Decision Maker.",
+                    "labor": true
+                }
+            ]
+        }
+    ],
+    "endings": [
+        {
+            "min": 15,
+            "title": "Complete Immunity.",
+            "body": "Congratulations. Following your citizenship application and interrogation with Patriotism Enforcement, you and your business(es) will not be subject to tariffs or any other restrictions. Private defense agencies will be instructed never to fine you."
+        },
+        {
+            "min": 12,
+            "title": "Patriotism Enforcement Representative.",
+            "body": "You would be a great fit for the Patriotism ENforcement and Intelligence Squadron (P.EN.I.S.). Once you become a citizen, we will contact you with any open jobs."
+        },
+        {
+            "min": 10,
+            "title": "Privileged Citizen.",
+            "body": "You may be entitled to some or all of our government benefits, including free gym membership, HRT, and firearms. The HRT is not optional if you are a man under 5'6\". To qualify for benefits, you must serve in the military for at minimum two years."
+        },
+        {
+            "min": 8,
+            "title": "Citizen.",
+            "body": "Fine. Click the button to apply."
+        },
+        {
+            "min": 0,
+            "title": "Under Review.",
+            "body": "Your answers raised a few eyebrows. A Patriotism Enforcement representative will visit you shortly for questioning. Do not resist."
+        }
+    ]
+}
